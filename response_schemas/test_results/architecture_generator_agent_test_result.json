@@ -1,0 +1,91 @@
+{
+  "agent_name": "Architecture Generator Agent",
+  "agent_id": "6945555ff6d93e181164e77c",
+  "test_message": "Based on parsed requirements: 1 manager agent + 2 sub-agents needed, 3 knowledge bases for product support, email and Slack tools, 1000 sessions/month, 1500 tokens per session average",
+  "expected_purpose": "Convert parsed requirements into detailed Lyzr architecture specifications",
+  "timestamp": "2025-12-19T13:40:33.355335",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "architecture_type": "manager_with_subagents",
+    "agents": [
+      {
+        "name": "Support Manager Agent",
+        "type": "manager",
+        "description": "Orchestrates product support queries, delegates tasks to Product Support and Communication sub-agents, integrates with session/memory context.",
+        "assigned_tools": [],
+        "recommended_model": "GPT-4o",
+        "complexity": "medium"
+      },
+      {
+        "name": "Product Support Sub-agent",
+        "type": "sub-agent",
+        "description": "Handles product-related queries, retrieves relevant information from product support and FAQ knowledge bases.",
+        "assigned_tools": [],
+        "recommended_model": "GPT-4o-mini",
+        "complexity": "medium"
+      },
+      {
+        "name": "Communication Sub-agent",
+        "type": "sub-agent",
+        "description": "Manages outbound communication via email and Slack for issue notifications, updates, and escalations.",
+        "assigned_tools": [
+          "Gmail",
+          "Slack"
+        ],
+        "recommended_model": "GPT-4o-mini",
+        "complexity": "low"
+      }
+    ],
+    "knowledge_bases": [
+      {
+        "name": "Product Support KB",
+        "description": "Contains product documentation, troubleshooting guides, and technical references.",
+        "document_count": 500,
+        "retrieval_strategy": "semantic",
+        "estimated_monthly_retrievals": 800
+      },
+      {
+        "name": "FAQ KB",
+        "description": "Reference for frequently asked support questions and answers.",
+        "document_count": 150,
+        "retrieval_strategy": "semantic",
+        "estimated_monthly_retrievals": 600
+      },
+      {
+        "name": "Internal Processes KB",
+        "description": "Details internal processes, escalation paths, and communication protocols for support staff.",
+        "document_count": 100,
+        "retrieval_strategy": "basic",
+        "estimated_monthly_retrievals": 200
+      }
+    ],
+    "tools": [
+      {
+        "name": "Gmail",
+        "assigned_to_agent": "Communication Sub-agent",
+        "actions": [
+          "send_email",
+          "read_email",
+          "fetch_thread"
+        ]
+      },
+      {
+        "name": "Slack",
+        "assigned_to_agent": "Communication Sub-agent",
+        "actions": [
+          "post_message",
+          "fetch_channel_messages",
+          "send_direct_message"
+        ]
+      }
+    ],
+    "session_strategy": "Each of the 1000 monthly sessions maintains a transient memory context per session (up to 1500 tokens), orchestrated via the manager agent. Recent context is passed between agents during a session; long-term memory is managed per knowledge base retrievals.",
+    "data_flow": "User queries enter the Support Manager Agent. Based on query type, the manager routes to Product Support Sub-agent for KB queries or to Communication Sub-agent for external messaging. Each sub-agent interfaces with necessary tools or knowledge bases, responses are returned to the manager, which assembles and sends the output to the user. Error handling at each agent level triggers escalation via Communication Sub-agent if unresolved."
+  },
+  "raw_response": "{\n  \"architecture_type\": \"manager_with_subagents\",\n  \"agents\": [\n    {\n      \"name\": \"Support Manager Agent\",\n      \"type\": \"manager\",\n      \"description\": \"Orchestrates product support queries, delegates tasks to Product Support and Communication sub-agents, integrates with session/memory context.\",\n      \"assigned_tools\": [],\n      \"recommended_model\": \"GPT-4o\",\n      \"complexity\": \"medium\"\n    },\n    {\n      \"name\": \"Product Support Sub-agent\",\n      \"type\": \"sub-agent\",\n      \"description\": \"Handles product-related queries, retrieves relevant information from product support and FAQ knowledge bases.\",\n      \"assigned_tools\": [],\n      \"recommended_model\": \"GPT-4o-mini\",\n      \"complexity\": \"medium\"\n    },\n    {\n      \"name\": \"Communication Sub-agent\",\n      \"type\": \"sub-agent\",\n      \"description\": \"Manages outbound communication via email and Slack for issue notifications, updates, and escalations.\",\n      \"assigned_tools\": [\"Gmail\", \"Slack\"],\n      \"recommended_model\": \"GPT-4o-mini\",\n      \"complexity\": \"low\"\n    }\n  ],\n  \"knowledge_bases\": [\n    {\n      \"name\": \"Product Support KB\",\n      \"description\": \"Contains product documentation, troubleshooting guides, and technical references.\",\n      \"document_count\": 500,\n      \"retrieval_strategy\": \"semantic\",\n      \"estimated_monthly_retrievals\": 800\n    },\n    {\n      \"name\": \"FAQ KB\",\n      \"description\": \"Reference for frequently asked support questions and answers.\",\n      \"document_count\": 150,\n      \"retrieval_strategy\": \"semantic\",\n      \"estimated_monthly_retrievals\": 600\n    },\n    {\n      \"name\": \"Internal Processes KB\",\n      \"description\": \"Details internal processes, escalation paths, and communication protocols for support staff.\",\n      \"document_count\": 100,\n      \"retrieval_strategy\": \"basic\",\n      \"estimated_monthly_retrievals\": 200\n    }\n  ],\n  \"tools\": [\n    {\n      \"name\": \"Gmail\",\n      \"assigned_to_agent\": \"Communication Sub-agent\",\n      \"actions\": [\"send_email\", \"read_email\", \"fetch_thread\"]\n    },\n    {\n      \"name\": \"Slack\",\n      \"assigned_to_agent\": \"Communication Sub-agent\",\n      \"actions\": [\"post_message\", \"fetch_channel_messages\", \"send_direct_message\"]\n    }\n  ],\n  \"session_strategy\": \"Each of the 1000 monthly sessions maintains a transient memory context per session (up to 1500 tokens), orchestrated via the manager agent. Recent context is passed between agents during a session; long-term memory is managed per knowledge base retrievals.\",\n  \"data_flow\": \"User queries enter the Support Manager Agent. Based on query type, the manager routes to Product Support Sub-agent for KB queries or to Communication Sub-agent for external messaging. Each sub-agent interfaces with necessary tools or knowledge bases, responses are returned to the manager, which assembles and sends the output to the user. Error handling at each agent level triggers escalation via Communication Sub-agent if unresolved.\"\n}"
+}

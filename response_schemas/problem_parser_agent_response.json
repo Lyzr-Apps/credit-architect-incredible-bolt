@@ -1,0 +1,81 @@
+{
+  "agent_name": "Problem Parser Agent",
+  "agent_id": "6945555e78787390cded8254",
+  "agent_purpose": "Extract and structure technical requirements from natural language problem statements",
+  "description": "Analyzes problem statements to extract agent count, KB needs, tool integrations, session volumes, token patterns, and requirements",
+  "response_schema": {
+    "agent_count": "number",
+    "agent_types": [
+      "string"
+    ],
+    "knowledge_bases": {
+      "count": "number",
+      "details": [
+        "string"
+      ]
+    },
+    "tools": [
+      "string"
+    ],
+    "sessions_per_month": "number",
+    "estimated_tokens_per_session": "number",
+    "special_requirements": [
+      "string"
+    ],
+    "model_preference": "null",
+    "complexity_level": "string"
+  },
+  "example_response": {
+    "agent_count": 1,
+    "agent_types": [
+      "single"
+    ],
+    "knowledge_bases": {
+      "count": 3,
+      "details": [
+        "Product documentation KB (manuals, specifications, usage docs)",
+        "FAQ KB (frequently asked questions and answers)",
+        "Troubleshooting guides KB (common issues and solutions)"
+      ]
+    },
+    "tools": [
+      "Gmail",
+      "Slack"
+    ],
+    "sessions_per_month": 1000,
+    "estimated_tokens_per_session": 500,
+    "special_requirements": [
+      "RAG for multi-KB querying"
+    ],
+    "model_preference": null,
+    "complexity_level": "medium"
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "agent_count": 1,
+    "agent_types": [
+      "single"
+    ],
+    "knowledge_bases": {
+      "count": 3,
+      "details": [
+        "Product documentation KB (manuals, specifications, usage docs)",
+        "FAQ KB (frequently asked questions and answers)",
+        "Troubleshooting guides KB (common issues and solutions)"
+      ]
+    },
+    "tools": [
+      "Gmail",
+      "Slack"
+    ],
+    "sessions_per_month": 1000,
+    "estimated_tokens_per_session": 500,
+    "special_requirements": [
+      "RAG for multi-KB querying"
+    ],
+    "model_preference": null,
+    "complexity_level": "medium"
+  },
+  "test_timestamp": "2025-12-19T13:40:19.047579",
+  "test_passed": false
+}

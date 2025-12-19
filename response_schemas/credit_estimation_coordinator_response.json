@@ -1,0 +1,418 @@
+{
+  "agent_name": "Credit Estimation Coordinator",
+  "agent_id": "69455567d9c1eef9bdbd3e99",
+  "agent_purpose": "Orchestrate complete credit estimation workflow coordinating problem parsing, architecture generation, and cost calculation",
+  "description": "Manager agent that coordinates three sub-agents to analyze app requirements, generate Lyzr architecture, and calculate itemized costs with projections",
+  "response_schema": {
+    "parsed_requirements": {
+      "agent_count": "number",
+      "agent_types": [
+        "string"
+      ],
+      "knowledge_bases": {
+        "count": "number",
+        "details": [
+          "string"
+        ]
+      },
+      "tools": [
+        "string"
+      ],
+      "sessions_per_month": "number",
+      "estimated_tokens_per_session": "number",
+      "special_requirements": [
+        "any"
+      ],
+      "model_preference": "null",
+      "complexity_level": "string"
+    },
+    "architecture": {
+      "architecture_type": "string",
+      "agents": [
+        {
+          "name": "string",
+          "type": "string",
+          "description": "string",
+          "assigned_tools": [
+            "string"
+          ],
+          "recommended_model": "string",
+          "complexity": "string"
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "string",
+          "description": "string",
+          "document_count": "number",
+          "retrieval_strategy": "string",
+          "estimated_monthly_retrievals": "number"
+        }
+      ],
+      "tools": [
+        {
+          "name": "string",
+          "assigned_to_agent": "string",
+          "actions": [
+            "string"
+          ]
+        }
+      ],
+      "session_strategy": "string",
+      "data_flow": "string"
+    },
+    "cost_breakdown": {
+      "creation_costs": {
+        "agents": {
+          "amount": "number",
+          "details": "string"
+        },
+        "knowledge_bases": {
+          "amount": "number",
+          "details": "string"
+        },
+        "tool_integrations": {
+          "amount": "number",
+          "details": "string"
+        },
+        "total_creation": "number"
+      },
+      "monthly_operational_costs": {
+        "retrieval_operations": {
+          "amount": "number",
+          "details": "string"
+        },
+        "model_tokens": {
+          "amount": "number",
+          "details": "string"
+        },
+        "total_monthly": "number"
+      },
+      "projections": {
+        "monthly": "number",
+        "annual": "number",
+        "scenarios": {
+          "current": "number",
+          "50_percent_growth": "number",
+          "100_percent_growth": "number"
+        }
+      },
+      "cost_breakdown_table": [
+        {
+          "item": "string",
+          "creation": "number",
+          "monthly": "number",
+          "annual": "number"
+        }
+      ]
+    },
+    "summary": "string"
+  },
+  "example_response": {
+    "parsed_requirements": {
+      "agent_count": 1,
+      "agent_types": [
+        "single"
+      ],
+      "knowledge_bases": {
+        "count": 3,
+        "details": [
+          "Product documentation knowledge base (likely structured articles and manuals)",
+          "FAQ knowledge base (common questions and answers)",
+          "Troubleshooting guides knowledge base (step-by-step resolutions, guides)"
+        ]
+      },
+      "tools": [
+        "email integration",
+        "Slack integration"
+      ],
+      "sessions_per_month": 1000,
+      "estimated_tokens_per_session": 1500,
+      "special_requirements": [],
+      "model_preference": null,
+      "complexity_level": "medium"
+    },
+    "architecture": {
+      "architecture_type": "single_agent",
+      "agents": [
+        {
+          "name": "Customer Support Chatbot",
+          "type": "single",
+          "description": "Handles customer inquiries by leveraging product documentation, FAQs, and troubleshooting guides. Sends email responses to customers and notifies the team via Slack.",
+          "assigned_tools": [
+            "Email",
+            "Slack"
+          ],
+          "recommended_model": "GPT-4o",
+          "complexity": "medium"
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "Product Documentation",
+          "description": "Central repository for all documents detailing product features, usage, and capabilities to inform customer responses.",
+          "document_count": 250,
+          "retrieval_strategy": "semantic",
+          "estimated_monthly_retrievals": 2000
+        },
+        {
+          "name": "FAQ",
+          "description": "Frequently asked questions and high-level answers for common customer queries.",
+          "document_count": 100,
+          "retrieval_strategy": "semantic",
+          "estimated_monthly_retrievals": 1500
+        },
+        {
+          "name": "Troubleshooting Guides",
+          "description": "Step-by-step instructions to help customers resolve common issues independently.",
+          "document_count": 80,
+          "retrieval_strategy": "semantic",
+          "estimated_monthly_retrievals": 1500
+        }
+      ],
+      "tools": [
+        {
+          "name": "Email",
+          "assigned_to_agent": "Customer Support Chatbot",
+          "actions": [
+            "send"
+          ]
+        },
+        {
+          "name": "Slack",
+          "assigned_to_agent": "Customer Support Chatbot",
+          "actions": [
+            "notify"
+          ]
+        }
+      ],
+      "session_strategy": "Each customer interaction is a new session; short-term memory persists through the session. 1000 sessions/month anticipated, with each session averaging 1500 tokens. Session context includes retrieved KB snippets, user interaction, and outgoing email/Slack notifications where relevant.",
+      "data_flow": "User initiates chat \u2192 Chatbot retrieves relevant documents from the three KBS (top_k=3 for accuracy, semantic retrieval) \u2192 Aggregates and synthesizes an answer using GPT-4o \u2192 If response requires escalation or reporting, sends notification to team via Slack; otherwise composes and sends response via Email \u2192 Ends session. Error handling: fallback message provided if information cannot be retrieved or outgoing tools fail."
+    },
+    "cost_breakdown": {
+      "creation_costs": {
+        "agents": {
+          "amount": 0.1,
+          "details": "1 agent \u00d7 $0.10"
+        },
+        "knowledge_bases": {
+          "amount": 3.0,
+          "details": "3 KBs \u00d7 $1.00"
+        },
+        "tool_integrations": {
+          "amount": 0.2,
+          "details": "2 tool-agent pairs \u00d7 $0.10 (email send + Slack notify)"
+        },
+        "total_creation": 3.3
+      },
+      "monthly_operational_costs": {
+        "retrieval_operations": {
+          "amount": 50.0,
+          "details": "Product docs: 2,000 \u00d7 $0.01 = $20; FAQ: 1,500 \u00d7 $0.01 = $15; Troubleshooting: 1,500 \u00d7 $0.01 = $15 (total 5,000 \u00d7 $0.01 = $50)"
+        },
+        "model_tokens": {
+          "amount": 15.0,
+          "details": "1,000 sessions \u00d7 1,500 tokens = 1,500,000 tokens/month (split input/output, both charged: 750,000 input \u00d7 $0.0025 + 750,000 output \u00d7 $0.01 = $1.875 + $7.5 = $9.375; But if all tokens charged at output price, $0.01 \u00d7 1,500,000/1000 = $15). Using worst-case for clarity: $15 for 1.5M tokens/month at GPT-4o rates."
+        },
+        "total_monthly": 65.0
+      },
+      "projections": {
+        "monthly": 65.0,
+        "annual": 780.0,
+        "scenarios": {
+          "current": 780.0,
+          "50_percent_growth": 1170.0,
+          "100_percent_growth": 1560.0
+        }
+      },
+      "cost_breakdown_table": [
+        {
+          "item": "Agent Creation (1 chatbot)",
+          "creation": 0.1,
+          "monthly": 0,
+          "annual": 0
+        },
+        {
+          "item": "Knowledge Base Creation (3 KBs)",
+          "creation": 3.0,
+          "monthly": 0,
+          "annual": 0
+        },
+        {
+          "item": "Tool Integration Setup (2 tools)",
+          "creation": 0.2,
+          "monthly": 0,
+          "annual": 0
+        },
+        {
+          "item": "Retrieval Operations (5,000/month)",
+          "creation": 0,
+          "monthly": 50.0,
+          "annual": 600.0
+        },
+        {
+          "item": "Model Token Usage (1.5M tokens via GPT-4o)",
+          "creation": 0,
+          "monthly": 15.0,
+          "annual": 180.0
+        }
+      ]
+    },
+    "summary": "A customer support chatbot solution with 3 knowledge bases (product docs, FAQ, troubleshooting), email and Slack integration, handling 1,000 sessions/month at 1,500 tokens/session, will cost approximately $65/month or $780/year. Most of the recurring cost derives from knowledge base retrievals ($50/month) and GPT-4o token usage ($15/month). Initial setup is $3.30. Scalable projections: $1,170/year for 50% growth; $1,560/year for 100% growth."
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "parsed_requirements": {
+      "agent_count": 1,
+      "agent_types": [
+        "single"
+      ],
+      "knowledge_bases": {
+        "count": 3,
+        "details": [
+          "Product documentation knowledge base (likely structured articles and manuals)",
+          "FAQ knowledge base (common questions and answers)",
+          "Troubleshooting guides knowledge base (step-by-step resolutions, guides)"
+        ]
+      },
+      "tools": [
+        "email integration",
+        "Slack integration"
+      ],
+      "sessions_per_month": 1000,
+      "estimated_tokens_per_session": 1500,
+      "special_requirements": [],
+      "model_preference": null,
+      "complexity_level": "medium"
+    },
+    "architecture": {
+      "architecture_type": "single_agent",
+      "agents": [
+        {
+          "name": "Customer Support Chatbot",
+          "type": "single",
+          "description": "Handles customer inquiries by leveraging product documentation, FAQs, and troubleshooting guides. Sends email responses to customers and notifies the team via Slack.",
+          "assigned_tools": [
+            "Email",
+            "Slack"
+          ],
+          "recommended_model": "GPT-4o",
+          "complexity": "medium"
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "Product Documentation",
+          "description": "Central repository for all documents detailing product features, usage, and capabilities to inform customer responses.",
+          "document_count": 250,
+          "retrieval_strategy": "semantic",
+          "estimated_monthly_retrievals": 2000
+        },
+        {
+          "name": "FAQ",
+          "description": "Frequently asked questions and high-level answers for common customer queries.",
+          "document_count": 100,
+          "retrieval_strategy": "semantic",
+          "estimated_monthly_retrievals": 1500
+        },
+        {
+          "name": "Troubleshooting Guides",
+          "description": "Step-by-step instructions to help customers resolve common issues independently.",
+          "document_count": 80,
+          "retrieval_strategy": "semantic",
+          "estimated_monthly_retrievals": 1500
+        }
+      ],
+      "tools": [
+        {
+          "name": "Email",
+          "assigned_to_agent": "Customer Support Chatbot",
+          "actions": [
+            "send"
+          ]
+        },
+        {
+          "name": "Slack",
+          "assigned_to_agent": "Customer Support Chatbot",
+          "actions": [
+            "notify"
+          ]
+        }
+      ],
+      "session_strategy": "Each customer interaction is a new session; short-term memory persists through the session. 1000 sessions/month anticipated, with each session averaging 1500 tokens. Session context includes retrieved KB snippets, user interaction, and outgoing email/Slack notifications where relevant.",
+      "data_flow": "User initiates chat \u2192 Chatbot retrieves relevant documents from the three KBS (top_k=3 for accuracy, semantic retrieval) \u2192 Aggregates and synthesizes an answer using GPT-4o \u2192 If response requires escalation or reporting, sends notification to team via Slack; otherwise composes and sends response via Email \u2192 Ends session. Error handling: fallback message provided if information cannot be retrieved or outgoing tools fail."
+    },
+    "cost_breakdown": {
+      "creation_costs": {
+        "agents": {
+          "amount": 0.1,
+          "details": "1 agent \u00d7 $0.10"
+        },
+        "knowledge_bases": {
+          "amount": 3.0,
+          "details": "3 KBs \u00d7 $1.00"
+        },
+        "tool_integrations": {
+          "amount": 0.2,
+          "details": "2 tool-agent pairs \u00d7 $0.10 (email send + Slack notify)"
+        },
+        "total_creation": 3.3
+      },
+      "monthly_operational_costs": {
+        "retrieval_operations": {
+          "amount": 50.0,
+          "details": "Product docs: 2,000 \u00d7 $0.01 = $20; FAQ: 1,500 \u00d7 $0.01 = $15; Troubleshooting: 1,500 \u00d7 $0.01 = $15 (total 5,000 \u00d7 $0.01 = $50)"
+        },
+        "model_tokens": {
+          "amount": 15.0,
+          "details": "1,000 sessions \u00d7 1,500 tokens = 1,500,000 tokens/month (split input/output, both charged: 750,000 input \u00d7 $0.0025 + 750,000 output \u00d7 $0.01 = $1.875 + $7.5 = $9.375; But if all tokens charged at output price, $0.01 \u00d7 1,500,000/1000 = $15). Using worst-case for clarity: $15 for 1.5M tokens/month at GPT-4o rates."
+        },
+        "total_monthly": 65.0
+      },
+      "projections": {
+        "monthly": 65.0,
+        "annual": 780.0,
+        "scenarios": {
+          "current": 780.0,
+          "50_percent_growth": 1170.0,
+          "100_percent_growth": 1560.0
+        }
+      },
+      "cost_breakdown_table": [
+        {
+          "item": "Agent Creation (1 chatbot)",
+          "creation": 0.1,
+          "monthly": 0,
+          "annual": 0
+        },
+        {
+          "item": "Knowledge Base Creation (3 KBs)",
+          "creation": 3.0,
+          "monthly": 0,
+          "annual": 0
+        },
+        {
+          "item": "Tool Integration Setup (2 tools)",
+          "creation": 0.2,
+          "monthly": 0,
+          "annual": 0
+        },
+        {
+          "item": "Retrieval Operations (5,000/month)",
+          "creation": 0,
+          "monthly": 50.0,
+          "annual": 600.0
+        },
+        {
+          "item": "Model Token Usage (1.5M tokens via GPT-4o)",
+          "creation": 0,
+          "monthly": 15.0,
+          "annual": 180.0
+        }
+      ]
+    },
+    "summary": "A customer support chatbot solution with 3 knowledge bases (product docs, FAQ, troubleshooting), email and Slack integration, handling 1,000 sessions/month at 1,500 tokens/session, will cost approximately $65/month or $780/year. Most of the recurring cost derives from knowledge base retrievals ($50/month) and GPT-4o token usage ($15/month). Initial setup is $3.30. Scalable projections: $1,170/year for 50% growth; $1,560/year for 100% growth."
+  },
+  "test_timestamp": "2025-12-19T13:40:17.034768",
+  "test_passed": false
+}

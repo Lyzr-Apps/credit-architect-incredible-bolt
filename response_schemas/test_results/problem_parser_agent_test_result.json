@@ -1,0 +1,39 @@
+{
+  "agent_name": "Problem Parser Agent",
+  "agent_id": "6945555e78787390cded8254",
+  "test_message": "I need a customer support chatbot with 3 knowledge bases for product docs, FAQ, and troubleshooting guides. It needs email integration to send responses, Slack integration for team notifications, and should handle 1000 sessions per month.",
+  "expected_purpose": "Extract and structure technical requirements from natural language problem statements",
+  "timestamp": "2025-12-19T13:40:19.046856",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "agent_count": 1,
+    "agent_types": [
+      "single"
+    ],
+    "knowledge_bases": {
+      "count": 3,
+      "details": [
+        "Product documentation KB (manuals, specifications, usage docs)",
+        "FAQ KB (frequently asked questions and answers)",
+        "Troubleshooting guides KB (common issues and solutions)"
+      ]
+    },
+    "tools": [
+      "Gmail",
+      "Slack"
+    ],
+    "sessions_per_month": 1000,
+    "estimated_tokens_per_session": 500,
+    "special_requirements": [
+      "RAG for multi-KB querying"
+    ],
+    "model_preference": null,
+    "complexity_level": "medium"
+  },
+  "raw_response": "{\n  \"agent_count\": 1,\n  \"agent_types\": [\"single\"],\n  \"knowledge_bases\": {\n    \"count\": 3,\n    \"details\": [\n      \"Product documentation KB (manuals, specifications, usage docs)\",\n      \"FAQ KB (frequently asked questions and answers)\",\n      \"Troubleshooting guides KB (common issues and solutions)\"\n    ]\n  },\n  \"tools\": [\"Gmail\", \"Slack\"],\n  \"sessions_per_month\": 1000,\n  \"estimated_tokens_per_session\": 500,\n  \"special_requirements\": [\"RAG for multi-KB querying\"],\n  \"model_preference\": null,\n  \"complexity_level\": \"medium\"\n}"
+}

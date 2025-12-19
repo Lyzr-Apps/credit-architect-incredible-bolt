@@ -1,0 +1,84 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "6945555f88f51c0676269ee4",
+  "test_message": "Calculate costs for: 3 agents, 3 knowledge bases, 2 tools (email, Slack), 1000 sessions/month, 1500 tokens per session, using GPT-4o model",
+  "expected_purpose": "Compute itemized costs using Lyzr pricing matrix with monthly and annual projections",
+  "timestamp": "2025-12-19T13:40:47.351782",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "creation_costs": {
+      "agents": {
+        "amount": 0.3,
+        "details": "3 agents \u00d7 $0.10"
+      },
+      "knowledge_bases": {
+        "amount": 3.0,
+        "details": "3 KBs \u00d7 $1.00"
+      },
+      "tool_integrations": {
+        "amount": 0.6,
+        "details": "6 tool-agent pairs \u00d7 $0.10 (3 agents \u00d7 2 tools)"
+      },
+      "total_creation": 3.9
+    },
+    "monthly_operational_costs": {
+      "retrieval_operations": {
+        "amount": 30.0,
+        "details": "3 retrievals per session \u00d7 1000 sessions \u00d7 $0.01 = 3000 retrievals \u00d7 $0.01"
+      },
+      "model_tokens": {
+        "amount": 18.75,
+        "details": "GPT-4o: 1000 sessions \u00d7 1500 input tokens \u00d7 $0.0025/1K + 1000 sessions \u00d7 1500 output tokens \u00d7 $0.01/1K = $3.75 (input) + $15.00 (output)"
+      },
+      "total_monthly": 48.75
+    },
+    "projections": {
+      "monthly": 48.75,
+      "annual": 585.0,
+      "scenarios": {
+        "current": 585.0,
+        "50_percent_growth": 877.5,
+        "100_percent_growth": 1170.0
+      }
+    },
+    "cost_breakdown_table": [
+      {
+        "item": "Agent Creation",
+        "creation": 0.3,
+        "monthly": 0,
+        "annual": 0
+      },
+      {
+        "item": "Knowledge Base Creation",
+        "creation": 3.0,
+        "monthly": 0,
+        "annual": 0
+      },
+      {
+        "item": "Tool Integration Setup",
+        "creation": 0.6,
+        "monthly": 0,
+        "annual": 0
+      },
+      {
+        "item": "Retrieval Operations",
+        "creation": 0,
+        "monthly": 30.0,
+        "annual": 360.0
+      },
+      {
+        "item": "Model Token Usage (GPT-4o)",
+        "creation": 0,
+        "monthly": 18.75,
+        "annual": 225.0
+      }
+    ],
+    "summary": "Major cost drivers include operational retrieval calls to the knowledge bases ($30/month) and GPT-4o model token usage ($18.75/month). Creation fees are one-time and relatively minor ($3.90 total). The majority of ongoing spend will be driven by the number of KB retrievals per session and the volume of tokens processed by GPT-4o. Annual costs scale directly with session volume, showing significant increases under 50% and 100% session growth scenarios."
+  },
+  "raw_response": "{\n  \"creation_costs\": {\n    \"agents\": {\n      \"amount\": 0.30,\n      \"details\": \"3 agents \u00d7 $0.10\"\n    },\n    \"knowledge_bases\": {\n      \"amount\": 3.00,\n      \"details\": \"3 KBs \u00d7 $1.00\"\n    },\n    \"tool_integrations\": {\n      \"amount\": 0.60,\n      \"details\": \"6 tool-agent pairs \u00d7 $0.10 (3 agents \u00d7 2 tools)\"\n    },\n    \"total_creation\": 3.90\n  },\n  \"monthly_operational_costs\": {\n    \"retrieval_operations\": {\n      \"amount\": 30.00,\n      \"details\": \"3 retrievals per session \u00d7 1000 sessions \u00d7 $0.01 = 3000 retrievals \u00d7 $0.01\"\n    },\n    \"model_tokens\": {\n      \"amount\": 18.75,\n      \"details\": \"GPT-4o: 1000 sessions \u00d7 1500 input tokens \u00d7 $0.0025/1K + 1000 sessions \u00d7 1500 output tokens \u00d7 $0.01/1K = $3.75 (input) + $15.00 (output)\"\n    },\n    \"total_monthly\": 48.75\n  },\n  \"projections\": {\n    \"monthly\": 48.75,\n    \"annual\": 585.00,\n    \"scenarios\": {\n      \"current\": 585.00,\n      \"50_percent_growth\": 877.50,\n      \"100_percent_growth\": 1170.00\n    }\n  },\n  \"cost_breakdown_table\": [\n    {\n      \"item\": \"Agent Creation\",\n      \"creation\": 0.30,\n      \"monthly\": 0,\n      \"annual\": 0\n    },\n    {\n      \"item\": \"Knowledge Base Creation\",\n      \"creation\": 3.00,\n      \"monthly\": 0,\n      \"annual\": 0\n    },\n    {\n      \"item\": \"Tool Integration Setup\",\n      \"creation\": 0.60,\n      \"monthly\": 0,\n      \"annual\": 0\n    },\n    {\n      \"item\": \"Retrieval Operations\",\n      \"creation\": 0,\n      \"monthly\": 30.00,\n      \"annual\": 360.00\n    },\n    {\n      \"item\": \"Model Token Usage (GPT-4o)\",\n      \"creation\": 0,\n      \"monthly\": 18.75,\n      \"annual\": 225.00\n    }\n  ],\n  \"summary\": \"Major cost drivers include operational retrieval calls to the knowledge bases ($30/month) and GPT-4o model token usage ($18.75/month). Creation fees are one-time and relatively minor ($3.90 total). The majority of ongoing spend will be driven by the number of KB retrievals per session and the volume of tokens processed by GPT-4o. Annual costs scale directly with session volume, showing significant increases under 50% and 100% session growth scenarios.\"\n}"
+}

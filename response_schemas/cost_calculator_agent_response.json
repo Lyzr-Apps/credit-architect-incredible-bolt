@@ -1,0 +1,195 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "6945555f88f51c0676269ee4",
+  "agent_purpose": "Compute itemized costs using Lyzr pricing matrix with monthly and annual projections",
+  "description": "Calculates detailed costs including creation fees, retrieval operations, model token usage, and provides growth scenarios",
+  "response_schema": {
+    "creation_costs": {
+      "agents": {
+        "amount": "number",
+        "details": "string"
+      },
+      "knowledge_bases": {
+        "amount": "number",
+        "details": "string"
+      },
+      "tool_integrations": {
+        "amount": "number",
+        "details": "string"
+      },
+      "total_creation": "number"
+    },
+    "monthly_operational_costs": {
+      "retrieval_operations": {
+        "amount": "number",
+        "details": "string"
+      },
+      "model_tokens": {
+        "amount": "number",
+        "details": "string"
+      },
+      "total_monthly": "number"
+    },
+    "projections": {
+      "monthly": "number",
+      "annual": "number",
+      "scenarios": {
+        "current": "number",
+        "50_percent_growth": "number",
+        "100_percent_growth": "number"
+      }
+    },
+    "cost_breakdown_table": [
+      {
+        "item": "string",
+        "creation": "number",
+        "monthly": "number",
+        "annual": "number"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "creation_costs": {
+      "agents": {
+        "amount": 0.3,
+        "details": "3 agents \u00d7 $0.10"
+      },
+      "knowledge_bases": {
+        "amount": 3.0,
+        "details": "3 KBs \u00d7 $1.00"
+      },
+      "tool_integrations": {
+        "amount": 0.6,
+        "details": "6 tool-agent pairs \u00d7 $0.10 (3 agents \u00d7 2 tools)"
+      },
+      "total_creation": 3.9
+    },
+    "monthly_operational_costs": {
+      "retrieval_operations": {
+        "amount": 30.0,
+        "details": "3 retrievals per session \u00d7 1000 sessions \u00d7 $0.01 = 3000 retrievals \u00d7 $0.01"
+      },
+      "model_tokens": {
+        "amount": 18.75,
+        "details": "GPT-4o: 1000 sessions \u00d7 1500 input tokens \u00d7 $0.0025/1K + 1000 sessions \u00d7 1500 output tokens \u00d7 $0.01/1K = $3.75 (input) + $15.00 (output)"
+      },
+      "total_monthly": 48.75
+    },
+    "projections": {
+      "monthly": 48.75,
+      "annual": 585.0,
+      "scenarios": {
+        "current": 585.0,
+        "50_percent_growth": 877.5,
+        "100_percent_growth": 1170.0
+      }
+    },
+    "cost_breakdown_table": [
+      {
+        "item": "Agent Creation",
+        "creation": 0.3,
+        "monthly": 0,
+        "annual": 0
+      },
+      {
+        "item": "Knowledge Base Creation",
+        "creation": 3.0,
+        "monthly": 0,
+        "annual": 0
+      },
+      {
+        "item": "Tool Integration Setup",
+        "creation": 0.6,
+        "monthly": 0,
+        "annual": 0
+      },
+      {
+        "item": "Retrieval Operations",
+        "creation": 0,
+        "monthly": 30.0,
+        "annual": 360.0
+      },
+      {
+        "item": "Model Token Usage (GPT-4o)",
+        "creation": 0,
+        "monthly": 18.75,
+        "annual": 225.0
+      }
+    ],
+    "summary": "Major cost drivers include operational retrieval calls to the knowledge bases ($30/month) and GPT-4o model token usage ($18.75/month). Creation fees are one-time and relatively minor ($3.90 total). The majority of ongoing spend will be driven by the number of KB retrievals per session and the volume of tokens processed by GPT-4o. Annual costs scale directly with session volume, showing significant increases under 50% and 100% session growth scenarios."
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "creation_costs": {
+      "agents": {
+        "amount": 0.3,
+        "details": "3 agents \u00d7 $0.10"
+      },
+      "knowledge_bases": {
+        "amount": 3.0,
+        "details": "3 KBs \u00d7 $1.00"
+      },
+      "tool_integrations": {
+        "amount": 0.6,
+        "details": "6 tool-agent pairs \u00d7 $0.10 (3 agents \u00d7 2 tools)"
+      },
+      "total_creation": 3.9
+    },
+    "monthly_operational_costs": {
+      "retrieval_operations": {
+        "amount": 30.0,
+        "details": "3 retrievals per session \u00d7 1000 sessions \u00d7 $0.01 = 3000 retrievals \u00d7 $0.01"
+      },
+      "model_tokens": {
+        "amount": 18.75,
+        "details": "GPT-4o: 1000 sessions \u00d7 1500 input tokens \u00d7 $0.0025/1K + 1000 sessions \u00d7 1500 output tokens \u00d7 $0.01/1K = $3.75 (input) + $15.00 (output)"
+      },
+      "total_monthly": 48.75
+    },
+    "projections": {
+      "monthly": 48.75,
+      "annual": 585.0,
+      "scenarios": {
+        "current": 585.0,
+        "50_percent_growth": 877.5,
+        "100_percent_growth": 1170.0
+      }
+    },
+    "cost_breakdown_table": [
+      {
+        "item": "Agent Creation",
+        "creation": 0.3,
+        "monthly": 0,
+        "annual": 0
+      },
+      {
+        "item": "Knowledge Base Creation",
+        "creation": 3.0,
+        "monthly": 0,
+        "annual": 0
+      },
+      {
+        "item": "Tool Integration Setup",
+        "creation": 0.6,
+        "monthly": 0,
+        "annual": 0
+      },
+      {
+        "item": "Retrieval Operations",
+        "creation": 0,
+        "monthly": 30.0,
+        "annual": 360.0
+      },
+      {
+        "item": "Model Token Usage (GPT-4o)",
+        "creation": 0,
+        "monthly": 18.75,
+        "annual": 225.0
+      }
+    ],
+    "summary": "Major cost drivers include operational retrieval calls to the knowledge bases ($30/month) and GPT-4o model token usage ($18.75/month). Creation fees are one-time and relatively minor ($3.90 total). The majority of ongoing spend will be driven by the number of KB retrievals per session and the volume of tokens processed by GPT-4o. Annual costs scale directly with session volume, showing significant increases under 50% and 100% session growth scenarios."
+  },
+  "test_timestamp": "2025-12-19T13:40:47.352837",
+  "test_passed": false
+}
